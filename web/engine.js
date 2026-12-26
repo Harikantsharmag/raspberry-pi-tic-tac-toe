@@ -9,7 +9,7 @@ export const winner = (b) => (winningLine(b) ? b[winningLine(b)[0]] : EMPTY);
 export const isOver = (b) => Boolean(winner(b)) || !b.includes(EMPTY);
 export const freeSquares = (b) => PREFERENCE.filter((s) => b[s] === EMPTY);
 
-function completingSquare(b, side) {
+export function completingSquare(b, side) {
   for (const line of LINES) {
     const values = line.map((s) => b[s]);
     if (values.filter((v) => v === side).length === 2 && values.includes(EMPTY)) {

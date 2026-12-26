@@ -1,41 +1,41 @@
 # Raspberry Pi Tic-Tac-Toe
 
-[![Live preview](https://img.shields.io/badge/Live_preview-Play_in_your_browser-2ea44f?style=for-the-badge)](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)
+**A tic-tac-toe machine that fits in one hand.** You play against the computer on a Raspberry Pi, a computer the size of a bank card. The board is 64 small lights, you move with a tiny joystick, and every result goes to an online scoreboard.
 
-An IoT engineering project by **Harikant Sharma** and **Aastha Mistry**: a tic-tac-toe game in Python for the Raspberry Pi Sense HAT, with a scoreboard stored in Google Sheets and shown on a Flask web page.
+**[Play it in your browser](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)**
 
-[![Tic-tac-toe on a simulated 8x8 Sense HAT LED matrix](web/preview.png)](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)
+[![A giant red fairground machine with a tic-tac-toe board made of light bulbs, and a small crowd looking up at it](web/preview.png)](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)
 
-The original game running on the Sense HAT in April 2024:
+By **Harikant Sharma** and **Aastha Mistry**, for Communications Engineering (IENG 2530) at Humber Polytechnic in Toronto.
 
-![A Raspberry Pi Sense HAT held in one hand, with a tic-tac-toe game lit up on its LED matrix](web/raspberry-pi-2024.jpg)
+| The 2024 game on a real Raspberry Pi |
+|---|
+| <img src="web/raspberry-pi-2024.jpg" width="320" alt="A Raspberry Pi with a Sense HAT held in one hand, with a tic-tac-toe game glowing on its 64 lights"> |
 
-## Features
+## What it does
 
-- **LED matrix display.** The board, pieces and cursor are drawn on the Sense HAT's 8x8 LEDs.
-- **Joystick control.** Move with the joystick and press it to place a piece.
-- **Three computer levels.** Pick one with the joystick. Easy is random, normal wins or blocks when it can, and hard searches every possible game so it never loses.
-- **Cloud scoreboard.** Each result is saved on the Pi, then copied to Google Sheets through its API. If the network drops, the game carries on and the results are sent later.
-- **Web page.** A Flask server on the Pi lists the results for any device on the same network.
+- **Three levels.** Pick one with the joystick. Easy plays at random, normal wins or blocks when it can, and hard never loses.
+- **Scores that survive a lost connection.** Each result is saved on the Pi first, then copied to Google Sheets. If the network drops, the game carries on and the scores are sent later.
+- **A scoreboard page.** Any phone or laptop on the same network can open it.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    J[Sense HAT joystick] --> P[play.py]
+    J[Joystick] --> P[play.py]
     P --> E[engine.py<br>rules and computer player]
-    P --> D[display.py<br>8x8 LED matrix]
+    P --> D[display.py<br>64 lights]
     P --> S[scores.py]
     S --> C[(CSV file on the Pi)]
-    C --> F[server.py<br>Flask web page]
+    C --> F[server.py<br>scoreboard page]
     C -. when online .-> G[(Google Sheets)]
 ```
 
-## Technologies
-
-Python, Raspberry Pi, Sense HAT, Flask, Google Sheets API (gspread), JavaScript, pytest, GitHub Actions
+Built with Python, Raspberry Pi, Sense HAT, Flask, the Google Sheets API (gspread), pytest and GitHub Actions.
 
 ## Run it on a Raspberry Pi
+
+You need a Raspberry Pi with a [Sense HAT](https://www.raspberrypi.com/products/sense-hat/), an add-on board with the lights and joystick.
 
 ```bash
 git clone https://github.com/Harikantsharmag/raspberry-pi-tic-tac-toe.git
@@ -64,18 +64,25 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests play every possible game against the hard level to confirm it never loses. They also play whole games on the Raspberry Pi Foundation's Sense HAT emulator, switch the network off in the middle of saving scores, and check that the browser version makes the same moves as the Python one.
+- Every possible game against the hard level: the computer wins 368, draws 153 and loses none.
+- Whole games on the Raspberry Pi Foundation's Sense HAT emulator, played by a test that reads the lights and moves the joystick.
+- The network switched off while scores are being saved.
+- The browser game compared with the Python one in 3,055 positions.
 
-## Background
+## What we learned
 
-This began in 2024 as coursework for Communications Engineering (IENG 2530) at Humber Polytechnic, and ran on a Raspberry Pi. This repository is a 2026 rewrite. Playing every possible game against the 2024 code showed that it never counted three in a row along the bottom, so the rewrite tests every line. The rewrite has been tested on the official Sense HAT emulator, and not yet on the physical board.
+- **Test every case.** Playing every possible game against the 2024 code showed that it never counted three in a row along the bottom. Seven of the eight winning lines worked, so it looked fine.
+- **Plan for the network to fail.** The 2024 game stopped with an error if the Wi-Fi was down. Saving locally first fixed that.
+- **Keep the rules apart from the hardware.** The rules can then be tested on any computer, and reused in the browser.
 
-## Authors
+## Who did what
 
-**Harikant Sharma**, Information Systems Engineering student at Humber Polytechnic, Toronto: [GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net)
+Harikant Sharma and Aastha Mistry built the 2024 game together, and it ran on a real Raspberry Pi. In 2026 Harikant relaunched it with new code and a website. The new version has been tested on the official Sense HAT emulator, not on a physical board.
 
-**Aastha Mistry**, original course project partner
+**Harikant Sharma** is a Bachelor of Engineering (Honours) student in Information Systems Engineering at Humber Polytechnic: [GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net)
+
+The website is built from [web/src](web/src) with `python web/src/build.py`.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The website fonts, Bungee and Barlow, use the [SIL Open Font License](web/fonts/LICENSES.txt).

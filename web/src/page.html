@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi Tic-Tac-Toe: Sense HAT Game by Harikant Sharma</title>
+<meta name="description" content="Play tic-tac-toe on a simulated Raspberry Pi with a Sense HAT. An IoT project in Python by Harikant Sharma and Aastha Mistry, Humber Polytechnic students in Toronto.">
+<meta name="author" content="Harikant Sharma">
+<link rel="canonical" href="https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/">
+<meta name="theme-color" content="#bfe6d8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Raspberry Pi Tic-Tac-Toe: beat the machine">
+<meta property="og:description" content="A game for a computer the size of a bank card, playable in your browser. By Harikant Sharma and Aastha Mistry.">
+<meta property="og:url" content="https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/">
+<meta property="og:image" content="https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/web/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A giant red fairground machine with a tic-tac-toe board made of light bulbs, and a small crowd looking up at it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="web/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="web/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/site.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://github.com/Harikantsharmag#me","name":"Harikant Sharma","url":"https://github.com/Harikantsharmag","sameAs":["https://www.linkedin.com/in/harikant-sharma-a05b2a240/","https://harikant.net"],"affiliation":{"@type":"CollegeOrUniversity","name":"Humber Polytechnic","alternateName":"Humber College"},"knowsAbout":["Python","Raspberry Pi","Internet of Things","Software testing","IT support"]},
+{"@type":"SoftwareSourceCode","name":"Raspberry Pi Tic-Tac-Toe","description":"Tic-tac-toe for the Raspberry Pi Sense HAT, with a joystick, an LED board and an online scoreboard.","codeRepository":"https://github.com/Harikantsharmag/raspberry-pi-tic-tac-toe","url":"https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/","image":"https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/web/preview.png","programmingLanguage":"Python","runtimePlatform":"Raspberry Pi","keywords":"Raspberry Pi, Sense HAT, IoT, Flask, Google Sheets API, tic-tac-toe","license":"https://opensource.org/licenses/MIT","author":[{"@id":"https://github.com/Harikantsharmag#me"},{"@type":"Person","name":"Aastha Mistry"}]}]}
+</script>
+</head>
+<body>
+{{defs}}
+<main>
+<header class="hero">
+{{hero_wide}}
+<div class="lead">
+<h1><span>Raspberry Pi</span> <span>Tic-Tac-Toe</span></h1>
+<p class="big">A tic-tac-toe machine that fits in one hand. Get three in a row before it does.</p>
+<p>We built the real one from a Raspberry Pi, a computer the size of a bank card, and wrote the game in Python.</p>
+<p class="by">By <a href="https://github.com/Harikantsharmag">Harikant Sharma</a> and Aastha Mistry, for Communications Engineering at Humber Polytechnic</p>
+</div>
+<div class="stage">
+{{hero_slim}}
+<div class="machine">
+<svg viewBox="50 0 590 900" aria-hidden="true">{{machine}}</svg>
+<div class="squares" role="group" aria-label="Tic-tac-toe board. Use the arrow keys to move and Enter to place your piece.">{{squares}}</div>
+<div class="pad" aria-hidden="true"><button tabindex="-1" data-go="up"></button><button tabindex="-1" data-go="left"></button><button tabindex="-1" data-go="middle"></button><button tabindex="-1" data-go="right"></button><button tabindex="-1" data-go="down"></button></div>
+</div>
+{{hero_front}}
+</div>
+<div class="side" role="group" aria-label="Game controls">
+<div class="score"><p><span>Human brain</span> <b id="human">0</b></p><p><span>Computer brain</span> <b id="computer">0</b></p></div>
+<p class="tip" id="tip" role="status"><strong>You are blue.</strong> The red computer is about to finish the top row. Tap the yellow square to block it.</p>
+<div class="ctl"><fieldset><legend>Level</legend><label><input type="radio" name="level" value="easy"><span>Easy</span></label><label><input type="radio" name="level" value="normal" checked><span>Normal</span></label><label><input type="radio" name="level" value="hard"><span>Hard</span></label></fieldset>
+<button type="button" class="yes" id="show">Show me</button><button type="button" id="again">New game</button></div>
+<p class="sim">This is a simulation of the real device.</p>
+</div>
+</header>
+
+<section class="shr">{{awning_red}}<div class="in">
+<div class="t"><h2>The real one fits in one hand</h2>
+<p>In 1950, Toronto’s Canadian National Exhibition had a <span class="nb">tic-tac-toe</span> machine four metres tall. Its name was Bertie the Brain, and it played with light bulbs.</p>
+<p>Our 2024 game does the same job with 64 tiny lights.</p></div>
+{{shrink}}
+<figure><img src="web/raspberry-pi-2024.jpg" width="600" height="673" loading="lazy" alt="Raspberry Pi with a Sense HAT held in one hand, with Harikant Sharma and Aastha Mistry’s tic-tac-toe game glowing on its 64 lights"><figcaption>April 2024, on a real Raspberry Pi</figcaption></figure>
+</div></section>
+
+<section class="dk"><div class="in"><h2>The computer won six out of eight</h2>
+<p>These are the eight results saved on our online scoreboard in April 2024. A red hat means the computer won. A blue hat means we did.</p></div>
+{{ducks}}</section>
+
+<section class="bug" id="bug"><div class="panel"><h2>Three in a row. Nothing happened.</h2>
+<p>There are eight ways to win. In 2026, a program tried every possible game against the 2024 code and found that it only knew seven. <strong>It never checked the bottom row.</strong></p>
+<p>The mistake sat there for two years. The new version checks all eight, and a test makes sure it always will.</p>
+<button type="button" class="yes" id="win">Play the winning move</button><p class="sr" id="winsay" role="status"></p></div>
+<div class="pair"><figure id="old">{{board}}<figcaption><b>2024</b><span class="lampbox">Your move</span></figcaption></figure>
+<figure id="new">{{board}}<figcaption><b>2026</b><span class="lampbox">Your move</span></figcaption></figure></div></section>
+
+<section class="all"><div class="in"><div class="t"><h2>Then we played every game there is</h2>
+<p>Against the hard level, only 521 different games are possible. A test plays them all. Each bulb is one game.</p>
+<ul><li class="r"><b>368</b> the computer won</li><li class="w"><b>153</b> were draws</li><li><b>0</b> were won by the player</li></ul></div>
+<div class="wall">{{wall}}</div></div></section>
+
+<section class="net" id="net">{{awning_blue}}<div class="in"><div class="t"><h2>What if the Wi-Fi drops?</h2>
+<div><p>In 2024, the game crashed. Now every score is saved on the device first, and sent when the connection comes back. You can keep playing and lose nothing.</p>
+<button type="button" class="yes" id="cable">Plug it back in</button><p class="say" id="netsay" role="status">Three scores are waiting on the device.</p></div></div>
+{{plug}}</div></section>
+
+<section class="can"><div class="in two">{{signpost}}<div><h2>What this project shows</h2>
+<dl><dt>Connecting hardware</dt><dd>A joystick, lights, an online scoreboard and a web page, all run by one small computer</dd>
+<dt>Finding hidden bugs</dt><dd>Checking every case, not just the usual ones</dd>
+<dt>Handling lost Wi-Fi</dt><dd>Planning for the day the network fails, as IT support does</dd>
+<dt>Testing in Python</dt><dd>Automatic tests, including whole games on the official Raspberry Pi emulator</dd></dl>
+<div class="who"><h3>Who did what</h3><p>Harikant Sharma and Aastha Mistry built the 2024 game together. In 2026 Harikant relaunched it with new code and this website. The new version has been tested on an emulator, not on a real board.</p></div></div></div>
+<details class="in"><summary>For engineers</summary>
+<div class="eng">
+<div><h3>How it is built</h3><ul>
+<li><b>Rules and computer player:</b> plain Python with no hardware code. The hard level searches the whole game tree (minimax) and caches each position.</li>
+<li><b>Display:</b> one function turns the board into 64 colours for the Sense HAT’s 8 × 8 LED matrix.</li>
+<li><b>Scores:</b> written to a CSV file first, then copied to Google Sheets by a background thread with a 15-second timeout. Unsent rows are retried after the next game or restart.</li>
+<li><b>Web page:</b> a small Flask server on the Pi reads the local file, so it works offline too.</li>
+<li><b>This page:</b> plain HTML, CSS and JavaScript, with no libraries.</li></ul></div>
+<div><h3>How it is tested</h3><ul>
+<li>Every possible game against the hard level: 368 wins for the computer, 153 draws, no losses.</li>
+<li>Whole games on the Raspberry Pi Foundation’s Sense HAT emulator, played by a test that reads the lights and moves the joystick.</li>
+<li>The network switched off before connecting, after connecting and across a restart.</li>
+<li>The browser version compared with the Python one in 3,055 positions.</li></ul>
+<h3>Limits</h3><ul>
+<li>The 2026 version has not run on a physical board. The 2024 one did.</li>
+<li>The 2024 code is not public. The bottom-row position shown here is one it really reached.</li>
+<li>Flask’s own server is meant for a home network, not the internet.</li></ul></div></div>
+<p>Python, Raspberry Pi, Sense HAT, Flask, Google Sheets API, pytest and GitHub Actions. <a href="https://github.com/Harikantsharmag/raspberry-pi-tic-tac-toe#run-it-on-a-raspberry-pi">Run it yourself</a>. More about Bertie the Brain at <a href="https://www.canadashistory.ca/explore/science-technology/game-on">Canada’s History</a>. This project is not connected to Bertie.</p>
+</details></section>
+</main>
+
+<footer>{{awning_red}}<div class="in"><h2>Thanks for playing</h2>
+<p>Harikant Sharma, Bachelor of Engineering (Honours) student at Humber Polytechnic (formerly Humber College), Toronto. Graduating April 2027.</p>
+<nav aria-label="Links"><a href="https://github.com/Harikantsharmag/raspberry-pi-tic-tac-toe">See the code</a><a href="https://www.linkedin.com/in/harikant-sharma-a05b2a240/">LinkedIn</a><a href="https://github.com/Harikantsharmag">More projects</a></nav>
+{{goodbye}}</div></footer>
+<script type="module" src="web/site.js?v=1"></script>
+</body>
+</html>
