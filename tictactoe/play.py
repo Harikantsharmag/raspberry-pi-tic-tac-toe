@@ -36,6 +36,7 @@ def play_round(sense, level: str, pause=time.sleep) -> int:
             pause(1.5)
             return engine.winner(board)
         pause(0.4)
+        cursor = engine.free_squares(board)[0]  # never cover a piece
         sense.set_pixels(render(board, cursor))
 
 
