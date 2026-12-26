@@ -5,3 +5,4 @@ __pycache__/
 scores.csv
 *key*.json
 ttsheet.json
+scores.sent

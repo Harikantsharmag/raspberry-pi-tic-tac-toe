@@ -1,13 +1,13 @@
 """Draw the board on the Sense HAT's 8x8 LED matrix.
 
 Each square is 2x2 LEDs, and the grid lines take up rows and columns 2 and 5.
-The player is a blue diagonal, the computer is a red one and the cursor is a
-solid yellow block.
+The player is a blue diagonal and the computer is a red one. The cursor fills the
+LEDs that are left in its square with yellow, so it never hides a piece.
 """
 
 from __future__ import annotations
 
-from .engine import COMPUTER, PLAYER
+from .engine import COMPUTER, PLAYER, Board
 
 Colour = tuple[int, int, int]
 OFF: Colour = (0, 0, 0)
@@ -17,7 +17,7 @@ RED: Colour = (204, 0, 0)
 YELLOW: Colour = (255, 255, 0)
 
 
-def render(board: list[int], cursor: int | None = None) -> list[Colour]:
+def render(board: Board, cursor: int | None = None) -> list[Colour]:
     """Return 64 colours, row by row, ready for SenseHat.set_pixels()."""
     pixels = [OFF] * 64
     for i in range(8):
@@ -29,12 +29,12 @@ def render(board: list[int], cursor: int | None = None) -> list[Colour]:
         for row in range(2):
             for column in range(2):
                 index = (top + row) * 8 + left + column
-                if square == cursor:
-                    pixels[index] = YELLOW
-                elif side == PLAYER and row == column:
+                if side == PLAYER and row == column:
                     pixels[index] = BLUE
                 elif side == COMPUTER and row != column:
                     pixels[index] = RED
+                elif square == cursor:
+                    pixels[index] = YELLOW
     return pixels
 
 
