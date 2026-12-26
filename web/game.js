@@ -1,4 +1,4 @@
-import { COMPUTER, EMPTY, PLAYER, computerMove, isOver, render, winner } from "./engine.js";
+import { COMPUTER, EMPTY, PLAYER, computerMove, freeSquares, isOver, render, winner } from "./engine.js";
 
 const $ = (id) => document.getElementById(id);
 const NAMES = { [EMPTY]: "empty", [PLAYER]: "you", [COMPUTER]: "computer" };
@@ -47,6 +47,7 @@ function place() {
     board[computerMove(board, $("level").value)] = COMPUTER;
     if (isOver(board)) return finish();
     busy = false;
+    cursor = freeSquares(board)[0]; // never cover a piece
     $("message").textContent = "Your turn";
     draw();
   }, 450);
