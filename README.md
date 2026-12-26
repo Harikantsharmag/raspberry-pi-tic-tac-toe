@@ -14,9 +14,9 @@ The original game running on the Sense HAT in April 2024:
 
 - **LED matrix display.** The board, pieces and cursor are drawn on the Sense HAT's 8x8 LEDs.
 - **Joystick control.** Move with the joystick and press it to place a piece.
-- **Three computer levels.** Easy is random, normal wins or blocks when it can, and hard searches every possible game so it never loses.
-- **Cloud scoreboard.** Each result is sent to Google Sheets through its API. Without a key, results are saved to a local CSV file.
-- **Web page.** A Flask server on the Pi lists the results for any device on the network.
+- **Three computer levels.** Pick one with the joystick. Easy is random, normal wins or blocks when it can, and hard searches every possible game so it never loses.
+- **Cloud scoreboard.** Each result is saved on the Pi, then copied to Google Sheets through its API. If the network drops, the game carries on and the results are sent later.
+- **Web page.** A Flask server on the Pi lists the results for any device on the same network.
 
 ## How it works
 
@@ -26,8 +26,9 @@ flowchart LR
     P --> E[engine.py<br>rules and computer player]
     P --> D[display.py<br>8x8 LED matrix]
     P --> S[scores.py]
-    S --> G[(Google Sheets or CSV)]
-    G --> F[server.py<br>Flask web page]
+    S --> C[(CSV file on the Pi)]
+    C --> F[server.py<br>Flask web page]
+    C -. when online .-> G[(Google Sheets)]
 ```
 
 ## Technologies
@@ -43,9 +44,11 @@ sudo apt install sense-hat
 python -m venv --system-site-packages .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m tictactoe.play --name Harikant --level hard
+python -m tictactoe.play --name Harikant
 python -m tictactoe.server          # scoreboard at http://<pi-address>:5000
 ```
+
+No Raspberry Pi? Install the [Sense HAT emulator](https://sense-emu.readthedocs.io/) and add `--emulator`.
 
 To use Google Sheets, create a service account key, share your sheet with the account's email address, and set two variables. Never commit the key.
 
@@ -61,11 +64,11 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests play every possible game against the hard level to confirm it never loses, and run a full round on a simulated Sense HAT.
+The tests play every possible game against the hard level to confirm it never loses. They also play whole games on the Raspberry Pi Foundation's Sense HAT emulator, switch the network off in the middle of saving scores, and check that the browser version makes the same moves as the Python one.
 
 ## Background
 
-This began in 2024 as coursework for Communications Engineering (IENG 2530) at Humber Polytechnic, and ran on a Raspberry Pi. This repository is a 2026 rewrite with separate modules, a new computer player, tests and the browser preview. The rewrite has been tested with a simulated Sense HAT, and not yet on the physical board.
+This began in 2024 as coursework for Communications Engineering (IENG 2530) at Humber Polytechnic, and ran on a Raspberry Pi. This repository is a 2026 rewrite. Playing every possible game against the 2024 code showed that it never counted three in a row along the bottom, so the rewrite tests every line. The rewrite has been tested on the official Sense HAT emulator, and not yet on the physical board.
 
 ## Authors
 

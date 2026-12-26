@@ -1,3 +1,4 @@
+-r requirements.txt
 pytest>=8
 ruff>=0.5
-flask>=3.0
+sense-emu>=1.2
