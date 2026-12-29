@@ -83,6 +83,10 @@ Harikant Sharma and Aastha Mistry built the 2024 game together, and it ran on a 
 
 The website is built from [web/src](web/src) with `python web/src/build.py`.
 
+## History
+
+The original game was built and shown in 2024. This version was first released on 26 December 2026. The project moved to a new repository on 29 December 2026, so the repository looks newer than the work in it. Every change keeps its original date.
+
 ## License
 
 [MIT](LICENSE). The website fonts, Bungee and Barlow, use the [SIL Open Font License](web/fonts/LICENSES.txt).
