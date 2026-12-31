@@ -79,7 +79,7 @@ pytest
 
 Harikant Sharma and Aastha Mistry built the 2024 game together, and it ran on a real Raspberry Pi. In 2026 Harikant relaunched it with new code and a website. The new version has been tested on the official Sense HAT emulator, not on a physical board.
 
-**Harikant Sharma** is a Bachelor of Engineering (Honours) student in Information Systems Engineering at Humber Polytechnic: [GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikantsharmag.github.io/)
+**Harikant Sharma** is a Bachelor of Engineering (Honours) student in Information Systems Engineering at Humber Polytechnic: [GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net/)
 
 The website is built from [web/src](web/src) with `python web/src/build.py`.
 
