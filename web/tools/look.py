@@ -1,6 +1,6 @@
 """Pictures of the real page: python web/tools/look.py /tmp/prefix 1440x900 0 1.1 2.1
 
-Each number is a place in the story (0 to 4). 1g is the visitor's turn after three wrong folders, 1y after the right one.
+Each number is a place in the story (0 to 5). 1g is the visitor's turn after two moves.
 """
 import functools
 import http.server
