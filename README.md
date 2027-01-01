@@ -4,7 +4,7 @@
 
 **[Play it in your browser](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)**
 
-[![A giant red fairground machine with a tic-tac-toe board made of light bulbs, and a small crowd looking up at it](web/preview.png)](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)
+[![A white handheld game with a large glowing tic-tac-toe board. Three blue circles fill the bottom row, but the small screen asks: no winner?](web/preview.png)](https://harikantsharmag.github.io/raspberry-pi-tic-tac-toe/)
 
 By **Harikant Sharma** and **Aastha Mistry**, for Communications Engineering (IENG 2530) at Humber Polytechnic in Toronto.
 
@@ -81,7 +81,7 @@ Harikant Sharma and Aastha Mistry built the 2024 game together, and it ran on a 
 
 **Harikant Sharma** is a Bachelor of Engineering (Honours) student in Information Systems Engineering at Humber Polytechnic: [GitHub](https://github.com/Harikantsharmag), [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/), [portfolio](https://harikant.net/)
 
-The website is built from [web/src](web/src) with `python web/src/build.py`.
+The website is [index.html](index.html), with the 3D scene in [web/model](web/model). Build the scene with `npm install` and `npm run build` in the `web` folder.
 
 ## History
 
@@ -89,4 +89,4 @@ The original game was built and shown in 2024. This version was first released o
 
 ## License
 
-[MIT](LICENSE). The website fonts, Bungee and Barlow, use the [SIL Open Font License](web/fonts/LICENSES.txt).
+[MIT](LICENSE). The website font, Mona Sans, uses the [SIL Open Font License](web/fonts/LICENSES.txt), and the 3D scene uses [three.js](web/LIBRARIES.txt) (MIT).

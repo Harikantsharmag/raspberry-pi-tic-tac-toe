@@ -34,7 +34,7 @@ class Scores:
     def add(self, player: str, result: str, level: str) -> None:
         if result not in RESULTS:
             raise ValueError(f"unknown result: {result}")
-        now = datetime.now().strftime("%Y-%m-%d %H:%M")
+        now = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
         with self.path.open("a", newline="", encoding="utf-8") as file:
             csv.writer(file).writerow([now, player, result, level])
 
